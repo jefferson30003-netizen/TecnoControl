@@ -28,12 +28,21 @@ namespace TecnoControl.Formularios
 
         private void ActualizarResumen()
         {
-            lblResumen.Text = $"Productos registrados: {new ProductoDAL().Contar()}";
+            lblResumen.Text = $"Productos registrados: {new ProductoDAL().Contar()}      Clientes registrados: {new ClienteDAL().Contar()}";
         }
 
         private void AbrirProductos(object sender, EventArgs e)
         {
             using (FrmProductos f = new FrmProductos())
+            {
+                f.ShowDialog(this);
+            }
+            ActualizarResumen();
+        }
+
+        private void AbrirClientes(object sender, EventArgs e)
+        {
+            using (FrmClientes f = new FrmClientes())
             {
                 f.ShowDialog(this);
             }

@@ -30,6 +30,8 @@ namespace TecnoControl.Formularios
             lblTitulo = new Label();
             lblSubtitulo = new Label();
             btnProductos = new Button();
+            btnClientes = new Button();
+            mnuClientes = new ToolStripMenuItem();
             btnConsulta = new Button();
             btnSalir = new Button();
             lblResumen = new Label();
@@ -65,7 +67,7 @@ namespace TecnoControl.Formularios
             // 
             // mnuMantenimiento
             // 
-            mnuMantenimiento.DropDownItems.AddRange(new ToolStripItem[] { mnuProductos });
+            mnuMantenimiento.DropDownItems.AddRange(new ToolStripItem[] { mnuProductos, mnuClientes });
             mnuMantenimiento.Name = "mnuMantenimiento";
             mnuMantenimiento.Text = "Mantenimiento";
             // 
@@ -74,6 +76,12 @@ namespace TecnoControl.Formularios
             mnuProductos.Name = "mnuProductos";
             mnuProductos.Text = "Productos";
             mnuProductos.Click += AbrirProductos;
+            // 
+            // mnuClientes
+            // 
+            mnuClientes.Name = "mnuClientes";
+            mnuClientes.Text = "Clientes";
+            mnuClientes.Click += AbrirClientes;
             // 
             // mnuConsultas
             // 
@@ -126,7 +134,7 @@ namespace TecnoControl.Formularios
             lblSubtitulo.ForeColor = Color.FromArgb(189, 215, 238);
             lblSubtitulo.Location = new Point(29, 58);
             lblSubtitulo.Name = "lblSubtitulo";
-            lblSubtitulo.Text = "Control de productos e inventario";
+            lblSubtitulo.Text = "Control de productos, clientes e inventario";
             // 
             // btnProductos
             // 
@@ -134,13 +142,27 @@ namespace TecnoControl.Formularios
             btnProductos.FlatStyle = FlatStyle.Flat;
             btnProductos.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
             btnProductos.ForeColor = Color.White;
-            btnProductos.Location = new Point(45, 160);
+            btnProductos.Location = new Point(30, 160);
             btnProductos.Name = "btnProductos";
-            btnProductos.Size = new Size(210, 120);
+            btnProductos.Size = new Size(165, 120);
             btnProductos.TabIndex = 2;
             btnProductos.Text = "Productos\r\n(Mantenimiento)";
             btnProductos.UseVisualStyleBackColor = false;
             btnProductos.Click += AbrirProductos;
+            // 
+            // btnClientes
+            // 
+            btnClientes.BackColor = Color.FromArgb(123, 31, 162);
+            btnClientes.FlatStyle = FlatStyle.Flat;
+            btnClientes.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            btnClientes.ForeColor = Color.White;
+            btnClientes.Location = new Point(210, 160);
+            btnClientes.Name = "btnClientes";
+            btnClientes.Size = new Size(165, 120);
+            btnClientes.TabIndex = 5;
+            btnClientes.Text = "Clientes";
+            btnClientes.UseVisualStyleBackColor = false;
+            btnClientes.Click += AbrirClientes;
             // 
             // btnConsulta
             // 
@@ -148,9 +170,9 @@ namespace TecnoControl.Formularios
             btnConsulta.FlatStyle = FlatStyle.Flat;
             btnConsulta.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
             btnConsulta.ForeColor = Color.White;
-            btnConsulta.Location = new Point(275, 160);
+            btnConsulta.Location = new Point(390, 160);
             btnConsulta.Name = "btnConsulta";
-            btnConsulta.Size = new Size(210, 120);
+            btnConsulta.Size = new Size(165, 120);
             btnConsulta.TabIndex = 3;
             btnConsulta.Text = "Consulta de\r\nproductos";
             btnConsulta.UseVisualStyleBackColor = false;
@@ -162,9 +184,9 @@ namespace TecnoControl.Formularios
             btnSalir.FlatStyle = FlatStyle.Flat;
             btnSalir.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
             btnSalir.ForeColor = Color.White;
-            btnSalir.Location = new Point(505, 160);
+            btnSalir.Location = new Point(570, 160);
             btnSalir.Name = "btnSalir";
-            btnSalir.Size = new Size(210, 120);
+            btnSalir.Size = new Size(160, 120);
             btnSalir.TabIndex = 4;
             btnSalir.Text = "Salir";
             btnSalir.UseVisualStyleBackColor = false;
@@ -175,7 +197,7 @@ namespace TecnoControl.Formularios
             lblResumen.AutoSize = true;
             lblResumen.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             lblResumen.ForeColor = Color.FromArgb(31, 59, 87);
-            lblResumen.Location = new Point(45, 310);
+            lblResumen.Location = new Point(30, 310);
             lblResumen.Name = "lblResumen";
             lblResumen.Text = "Productos registrados: 0";
             // 
@@ -211,6 +233,7 @@ namespace TecnoControl.Formularios
             Controls.Add(lblResumen);
             Controls.Add(btnSalir);
             Controls.Add(btnConsulta);
+            Controls.Add(btnClientes);
             Controls.Add(btnProductos);
             Controls.Add(pnlEncabezado);
             Controls.Add(barraEstado);
@@ -248,6 +271,8 @@ namespace TecnoControl.Formularios
         private Label lblSubtitulo;
         private Button btnProductos;
         private Button btnConsulta;
+        private Button btnClientes;
+        private ToolStripMenuItem mnuClientes;
         private Button btnSalir;
         private Label lblResumen;
         private StatusStrip barraEstado;

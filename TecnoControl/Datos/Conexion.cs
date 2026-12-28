@@ -48,6 +48,25 @@ BEGIN
     ('Impresora Epson L3250','Impresoras',11200,10),('Disco SSD 1TB','Almacenamiento',4800,20);
 END";
                 new SqlCommand(sql, cn).ExecuteNonQuery();
+
+                string sqlClientes = @"
+IF OBJECT_ID('dbo.Clientes') IS NULL
+BEGIN
+    CREATE TABLE dbo.Clientes (
+        IdCliente  INT IDENTITY(1,1) PRIMARY KEY,
+        Nombre     VARCHAR(100) NOT NULL,
+        Cedula     VARCHAR(15)  NOT NULL,
+        Telefono   VARCHAR(15)  NULL,
+        Correo     VARCHAR(100) NULL,
+        Direccion  VARCHAR(150) NULL
+    );
+    INSERT INTO dbo.Clientes (Nombre, Cedula, Telefono, Correo, Direccion) VALUES
+    ('María Rodríguez','001-1234567-8','809-555-1234','maria.rodriguez@gmail.com','Santiago'),
+    ('Juan Pérez','031-7654321-0','829-555-4321','juanperez@hotmail.com','La Vega'),
+    ('Ana Martínez','402-2345678-1','849-555-9876','ana.martinez@gmail.com','Santo Domingo'),
+    ('Carlos Gómez','056-8765432-9','809-555-2468','cgomez@outlook.com','Moca');
+END";
+                new SqlCommand(sqlClientes, cn).ExecuteNonQuery();
             }
         }
 
