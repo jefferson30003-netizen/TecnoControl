@@ -1,0 +1,29 @@
+# Archivos de compilación de Visual Studio / .NET
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+
+# Paquetes NuGet
+*.nupkg
+packages/
+
+# Archivos de configuración local (no se publican credenciales)
+appsettings.Local.json
+*.env
+.env
+
+# Respaldos de base de datos y archivos temporales
+*.bak
+*.mdf
+*.ldf
+*.log
+Thumbs.db
+Desktop.ini

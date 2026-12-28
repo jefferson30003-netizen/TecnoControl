@@ -1,0 +1,258 @@
+namespace TecnoControl.Formularios
+{
+    partial class FrmPrincipal
+    {
+        private System.ComponentModel.IContainer components = null;
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Código generado por el Diseñador de Windows Forms
+
+        private void InitializeComponent()
+        {
+            menuPrincipal = new MenuStrip();
+            mnuArchivo = new ToolStripMenuItem();
+            mnuSalir = new ToolStripMenuItem();
+            mnuMantenimiento = new ToolStripMenuItem();
+            mnuProductos = new ToolStripMenuItem();
+            mnuConsultas = new ToolStripMenuItem();
+            mnuConsultaProductos = new ToolStripMenuItem();
+            mnuAyuda = new ToolStripMenuItem();
+            mnuAcercaDe = new ToolStripMenuItem();
+            pnlEncabezado = new Panel();
+            lblTitulo = new Label();
+            lblSubtitulo = new Label();
+            btnProductos = new Button();
+            btnConsulta = new Button();
+            btnSalir = new Button();
+            lblResumen = new Label();
+            barraEstado = new StatusStrip();
+            lblServidor = new ToolStripStatusLabel();
+            lblEspacio = new ToolStripStatusLabel();
+            lblFecha = new ToolStripStatusLabel();
+            menuPrincipal.SuspendLayout();
+            pnlEncabezado.SuspendLayout();
+            barraEstado.SuspendLayout();
+            SuspendLayout();
+            // 
+            // menuPrincipal
+            // 
+            menuPrincipal.Font = new Font("Segoe UI", 10F);
+            menuPrincipal.Items.AddRange(new ToolStripItem[] { mnuArchivo, mnuMantenimiento, mnuConsultas, mnuAyuda });
+            menuPrincipal.Location = new Point(0, 0);
+            menuPrincipal.Name = "menuPrincipal";
+            menuPrincipal.Size = new Size(760, 27);
+            menuPrincipal.TabIndex = 0;
+            // 
+            // mnuArchivo
+            // 
+            mnuArchivo.DropDownItems.AddRange(new ToolStripItem[] { mnuSalir });
+            mnuArchivo.Name = "mnuArchivo";
+            mnuArchivo.Text = "Archivo";
+            // 
+            // mnuSalir
+            // 
+            mnuSalir.Name = "mnuSalir";
+            mnuSalir.Text = "Salir";
+            mnuSalir.Click += Salir;
+            // 
+            // mnuMantenimiento
+            // 
+            mnuMantenimiento.DropDownItems.AddRange(new ToolStripItem[] { mnuProductos });
+            mnuMantenimiento.Name = "mnuMantenimiento";
+            mnuMantenimiento.Text = "Mantenimiento";
+            // 
+            // mnuProductos
+            // 
+            mnuProductos.Name = "mnuProductos";
+            mnuProductos.Text = "Productos";
+            mnuProductos.Click += AbrirProductos;
+            // 
+            // mnuConsultas
+            // 
+            mnuConsultas.DropDownItems.AddRange(new ToolStripItem[] { mnuConsultaProductos });
+            mnuConsultas.Name = "mnuConsultas";
+            mnuConsultas.Text = "Consultas";
+            // 
+            // mnuConsultaProductos
+            // 
+            mnuConsultaProductos.Name = "mnuConsultaProductos";
+            mnuConsultaProductos.Text = "Consulta de productos";
+            mnuConsultaProductos.Click += AbrirConsulta;
+            // 
+            // mnuAyuda
+            // 
+            mnuAyuda.DropDownItems.AddRange(new ToolStripItem[] { mnuAcercaDe });
+            mnuAyuda.Name = "mnuAyuda";
+            mnuAyuda.Text = "Ayuda";
+            // 
+            // mnuAcercaDe
+            // 
+            mnuAcercaDe.Name = "mnuAcercaDe";
+            mnuAcercaDe.Text = "Acerca de";
+            mnuAcercaDe.Click += AcercaDe;
+            // 
+            // pnlEncabezado
+            // 
+            pnlEncabezado.BackColor = Color.FromArgb(31, 59, 87);
+            pnlEncabezado.Controls.Add(lblSubtitulo);
+            pnlEncabezado.Controls.Add(lblTitulo);
+            pnlEncabezado.Dock = DockStyle.Top;
+            pnlEncabezado.Location = new Point(0, 27);
+            pnlEncabezado.Name = "pnlEncabezado";
+            pnlEncabezado.Size = new Size(760, 95);
+            pnlEncabezado.TabIndex = 1;
+            // 
+            // lblTitulo
+            // 
+            lblTitulo.AutoSize = true;
+            lblTitulo.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+            lblTitulo.ForeColor = Color.White;
+            lblTitulo.Location = new Point(25, 12);
+            lblTitulo.Name = "lblTitulo";
+            lblTitulo.Text = "Sistema de Tienda";
+            // 
+            // lblSubtitulo
+            // 
+            lblSubtitulo.AutoSize = true;
+            lblSubtitulo.Font = new Font("Segoe UI", 11F);
+            lblSubtitulo.ForeColor = Color.FromArgb(189, 215, 238);
+            lblSubtitulo.Location = new Point(29, 58);
+            lblSubtitulo.Name = "lblSubtitulo";
+            lblSubtitulo.Text = "Control de productos e inventario";
+            // 
+            // btnProductos
+            // 
+            btnProductos.BackColor = Color.FromArgb(46, 117, 182);
+            btnProductos.FlatStyle = FlatStyle.Flat;
+            btnProductos.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            btnProductos.ForeColor = Color.White;
+            btnProductos.Location = new Point(45, 160);
+            btnProductos.Name = "btnProductos";
+            btnProductos.Size = new Size(210, 120);
+            btnProductos.TabIndex = 2;
+            btnProductos.Text = "Productos\r\n(Mantenimiento)";
+            btnProductos.UseVisualStyleBackColor = false;
+            btnProductos.Click += AbrirProductos;
+            // 
+            // btnConsulta
+            // 
+            btnConsulta.BackColor = Color.FromArgb(56, 142, 60);
+            btnConsulta.FlatStyle = FlatStyle.Flat;
+            btnConsulta.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            btnConsulta.ForeColor = Color.White;
+            btnConsulta.Location = new Point(275, 160);
+            btnConsulta.Name = "btnConsulta";
+            btnConsulta.Size = new Size(210, 120);
+            btnConsulta.TabIndex = 3;
+            btnConsulta.Text = "Consulta de\r\nproductos";
+            btnConsulta.UseVisualStyleBackColor = false;
+            btnConsulta.Click += AbrirConsulta;
+            // 
+            // btnSalir
+            // 
+            btnSalir.BackColor = Color.FromArgb(120, 120, 120);
+            btnSalir.FlatStyle = FlatStyle.Flat;
+            btnSalir.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            btnSalir.ForeColor = Color.White;
+            btnSalir.Location = new Point(505, 160);
+            btnSalir.Name = "btnSalir";
+            btnSalir.Size = new Size(210, 120);
+            btnSalir.TabIndex = 4;
+            btnSalir.Text = "Salir";
+            btnSalir.UseVisualStyleBackColor = false;
+            btnSalir.Click += Salir;
+            // 
+            // lblResumen
+            // 
+            lblResumen.AutoSize = true;
+            lblResumen.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            lblResumen.ForeColor = Color.FromArgb(31, 59, 87);
+            lblResumen.Location = new Point(45, 310);
+            lblResumen.Name = "lblResumen";
+            lblResumen.Text = "Productos registrados: 0";
+            // 
+            // barraEstado
+            // 
+            barraEstado.Items.AddRange(new ToolStripItem[] { lblServidor, lblEspacio, lblFecha });
+            barraEstado.Location = new Point(0, 348);
+            barraEstado.Name = "barraEstado";
+            barraEstado.Size = new Size(760, 22);
+            barraEstado.TabIndex = 6;
+            // 
+            // lblServidor
+            // 
+            lblServidor.Name = "lblServidor";
+            lblServidor.Text = "Conectando...";
+            // 
+            // lblEspacio
+            // 
+            lblEspacio.Name = "lblEspacio";
+            lblEspacio.Spring = true;
+            // 
+            // lblFecha
+            // 
+            lblFecha.Name = "lblFecha";
+            lblFecha.Text = "";
+            // 
+            // FrmPrincipal
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(245, 248, 252);
+            ClientSize = new Size(760, 370);
+            Controls.Add(lblResumen);
+            Controls.Add(btnSalir);
+            Controls.Add(btnConsulta);
+            Controls.Add(btnProductos);
+            Controls.Add(pnlEncabezado);
+            Controls.Add(barraEstado);
+            Controls.Add(menuPrincipal);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MainMenuStrip = menuPrincipal;
+            MaximizeBox = false;
+            Name = "FrmPrincipal";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Sistema de Tienda - Menú principal";
+            Load += FrmPrincipal_Load;
+            menuPrincipal.ResumeLayout(false);
+            menuPrincipal.PerformLayout();
+            pnlEncabezado.ResumeLayout(false);
+            pnlEncabezado.PerformLayout();
+            barraEstado.ResumeLayout(false);
+            barraEstado.PerformLayout();
+            ResumeLayout(false);
+            PerformLayout();
+        }
+
+        #endregion
+
+        private MenuStrip menuPrincipal;
+        private ToolStripMenuItem mnuArchivo;
+        private ToolStripMenuItem mnuSalir;
+        private ToolStripMenuItem mnuMantenimiento;
+        private ToolStripMenuItem mnuProductos;
+        private ToolStripMenuItem mnuConsultas;
+        private ToolStripMenuItem mnuConsultaProductos;
+        private ToolStripMenuItem mnuAyuda;
+        private ToolStripMenuItem mnuAcercaDe;
+        private Panel pnlEncabezado;
+        private Label lblTitulo;
+        private Label lblSubtitulo;
+        private Button btnProductos;
+        private Button btnConsulta;
+        private Button btnSalir;
+        private Label lblResumen;
+        private StatusStrip barraEstado;
+        private ToolStripStatusLabel lblServidor;
+        private ToolStripStatusLabel lblEspacio;
+        private ToolStripStatusLabel lblFecha;
+    }
+}
