@@ -80,6 +80,20 @@ namespace TecnoControl.Datos
             }
         }
 
+        // Verifica si ya existe otro cliente con la misma cédula
+        public bool ExisteCedula(string cedula, int idExcluir)
+        {
+            using (SqlConnection cn = new SqlConnection(Conexion.Cadena))
+            {
+                cn.Open();
+                SqlCommand cmd = new SqlCommand(
+                    "SELECT COUNT(*) FROM Clientes WHERE Cedula = @cedula AND IdCliente <> @id", cn);
+                cmd.Parameters.AddWithValue("@cedula", cedula);
+                cmd.Parameters.AddWithValue("@id", idExcluir);
+                return (int)cmd.ExecuteScalar() > 0;
+            }
+        }
+
         public int Contar()
         {
             using (SqlConnection cn = new SqlConnection(Conexion.Cadena))

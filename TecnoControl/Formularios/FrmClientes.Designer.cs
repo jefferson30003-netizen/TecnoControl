@@ -115,6 +115,7 @@ namespace TecnoControl.Formularios
             txtNombre.Font = new Font("Segoe UI", 10F);
             txtNombre.Location = new Point(100, 72);
             txtNombre.Name = "txtNombre";
+            txtNombre.MaxLength = 100;
             txtNombre.Size = new Size(215, 25);
             txtNombre.TabIndex = 1;
             //
@@ -131,6 +132,7 @@ namespace TecnoControl.Formularios
             txtCedula.Font = new Font("Segoe UI", 10F);
             txtCedula.Location = new Point(100, 112);
             txtCedula.Name = "txtCedula";
+            txtCedula.MaxLength = 13;
             txtCedula.Size = new Size(215, 25);
             txtCedula.TabIndex = 2;
             //
@@ -147,6 +149,7 @@ namespace TecnoControl.Formularios
             txtTelefono.Font = new Font("Segoe UI", 10F);
             txtTelefono.Location = new Point(100, 152);
             txtTelefono.Name = "txtTelefono";
+            txtTelefono.MaxLength = 12;
             txtTelefono.Size = new Size(215, 25);
             txtTelefono.TabIndex = 3;
             //
@@ -163,6 +166,7 @@ namespace TecnoControl.Formularios
             txtCorreo.Font = new Font("Segoe UI", 10F);
             txtCorreo.Location = new Point(100, 192);
             txtCorreo.Name = "txtCorreo";
+            txtCorreo.MaxLength = 100;
             txtCorreo.Size = new Size(215, 25);
             txtCorreo.TabIndex = 4;
             //
@@ -179,6 +183,7 @@ namespace TecnoControl.Formularios
             txtDireccion.Font = new Font("Segoe UI", 10F);
             txtDireccion.Location = new Point(100, 232);
             txtDireccion.Name = "txtDireccion";
+            txtDireccion.MaxLength = 150;
             txtDireccion.Size = new Size(215, 25);
             txtDireccion.TabIndex = 5;
             //

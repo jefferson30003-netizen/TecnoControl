@@ -1,4 +1,5 @@
 using Microsoft.Data.SqlClient;
+using System.Text.RegularExpressions;
 using TecnoControl.Datos;
 using TecnoControl.Entidades;
 
@@ -106,15 +107,47 @@ namespace TecnoControl.Formularios
             };
         }
 
+        // Validaciones de campos obligatorios y formatos
         private bool Validar()
         {
-            if (txtNombre.Text.Trim() == "" || txtCedula.Text.Trim() == "")
+            string nombre = txtNombre.Text.Trim();
+            string cedula = txtCedula.Text.Trim();
+            string telefono = txtTelefono.Text.Trim();
+            string correo = txtCorreo.Text.Trim();
+
+            if (nombre == "" || cedula == "")
             {
-                MessageBox.Show("Complete el nombre y la cédula.", "Datos incompletos",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return false;
+                return Aviso("Complete el nombre y la cédula.", txtNombre);
+            }
+            if (nombre.Length < 3)
+            {
+                return Aviso("El nombre debe tener al menos 3 caracteres.", txtNombre);
+            }
+            if (!Regex.IsMatch(cedula, @"^\d{3}-\d{7}-\d$"))
+            {
+                return Aviso("La cédula debe tener el formato 000-0000000-0.", txtCedula);
+            }
+            if (telefono != "" && !Regex.IsMatch(telefono, @"^\d{3}-\d{3}-\d{4}$"))
+            {
+                return Aviso("El teléfono debe tener el formato 809-000-0000.", txtTelefono);
+            }
+            if (correo != "" && !Regex.IsMatch(correo, @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
+            {
+                return Aviso("El correo electrónico no es válido.", txtCorreo);
+            }
+            int id = txtCodigo.Text == "" ? 0 : int.Parse(txtCodigo.Text);
+            if (dal.ExisteCedula(cedula, id))
+            {
+                return Aviso("Ya existe un cliente registrado con esa cédula.", txtCedula);
             }
             return true;
+        }
+
+        private static bool Aviso(string texto, Control campo)
+        {
+            MessageBox.Show(texto, "Datos no válidos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            campo.Focus();
+            return false;
         }
 
         private void Refrescar()

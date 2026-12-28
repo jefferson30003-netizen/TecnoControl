@@ -136,12 +136,26 @@ namespace TecnoControl.Formularios
             };
         }
 
+        // Validaciones de campos obligatorios y rangos
         private bool Validar()
         {
             if (txtNombre.Text.Trim() == "" || cboCategoria.Text.Trim() == "")
             {
                 MessageBox.Show("Complete el nombre y la categoría.", "Datos incompletos",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            if (txtNombre.Text.Trim().Length < 3)
+            {
+                MessageBox.Show("El nombre del producto debe tener al menos 3 caracteres.", "Datos no válidos",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            if (nudPrecio.Value <= 0)
+            {
+                MessageBox.Show("El precio debe ser mayor que cero.", "Datos no válidos",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                nudPrecio.Focus();
                 return false;
             }
             return true;

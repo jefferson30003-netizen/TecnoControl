@@ -119,6 +119,7 @@ namespace TecnoControl.Formularios
             txtNombre.Font = new Font("Segoe UI", 10F);
             txtNombre.Location = new Point(105, 75);
             txtNombre.Name = "txtNombre";
+            txtNombre.MaxLength = 100;
             txtNombre.Size = new Size(205, 25);
             txtNombre.TabIndex = 0;
             //
