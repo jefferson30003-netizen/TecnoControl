@@ -71,6 +71,7 @@ BEGIN
 END");
 
                 CrearTablaUsuarios(cn);
+                CrearTablasVentas(cn);
             }
         }
 
@@ -97,6 +98,29 @@ IF OBJECT_ID('dbo.Usuarios') IS NULL
                 dal.Crear(cn, "admin", "Administrador del sistema", "Administrador", "Admin2026*");
                 dal.Crear(cn, "vendedor", "Vendedor de tienda", "Vendedor", "Ventas2026*");
             }
+        }
+
+        // Ventas y su detalle, relacionadas con Clientes, Usuarios y Productos
+        private static void CrearTablasVentas(SqlConnection cn)
+        {
+            Ejecutar(cn, @"
+IF OBJECT_ID('dbo.Ventas') IS NULL
+    CREATE TABLE dbo.Ventas (
+        IdVenta   INT IDENTITY(1,1) PRIMARY KEY,
+        Fecha     DATETIME      NOT NULL DEFAULT GETDATE(),
+        IdCliente INT           NOT NULL REFERENCES dbo.Clientes(IdCliente),
+        IdUsuario INT           NOT NULL REFERENCES dbo.Usuarios(IdUsuario),
+        Total     DECIMAL(12,2) NOT NULL CHECK (Total >= 0)
+    );
+IF OBJECT_ID('dbo.DetalleVenta') IS NULL
+    CREATE TABLE dbo.DetalleVenta (
+        IdDetalle      INT IDENTITY(1,1) PRIMARY KEY,
+        IdVenta        INT           NOT NULL REFERENCES dbo.Ventas(IdVenta),
+        IdProducto     INT           NOT NULL REFERENCES dbo.Productos(IdProducto),
+        Cantidad       INT           NOT NULL CHECK (Cantidad > 0),
+        PrecioUnitario DECIMAL(10,2) NOT NULL,
+        Subtotal       DECIMAL(12,2) NOT NULL
+    );");
         }
 
         private static void Ejecutar(SqlConnection cn, string sql)

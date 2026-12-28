@@ -27,6 +27,19 @@ namespace TecnoControl.Datos
             }
         }
 
+        // Lista de clientes para el ComboBox de ventas
+        public DataTable ListarParaCombo()
+        {
+            using (SqlConnection cn = new SqlConnection(Conexion.Cadena))
+            {
+                SqlDataAdapter da = new SqlDataAdapter(
+                    "SELECT IdCliente, Nombre + ' (' + Cedula + ')' AS Texto FROM Clientes ORDER BY Nombre", cn);
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                return dt;
+            }
+        }
+
         public int Insertar(Cliente c)
         {
             using (SqlConnection cn = new SqlConnection(Conexion.Cadena))

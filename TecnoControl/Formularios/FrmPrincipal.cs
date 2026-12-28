@@ -34,7 +34,9 @@ namespace TecnoControl.Formularios
         {
             try
             {
-                lblResumen.Text = $"Productos registrados: {new ProductoDAL().Contar()}      Clientes registrados: {new ClienteDAL().Contar()}";
+                var hoy = new VentaDAL().ResumenDeHoy();
+                lblResumen.Text = $"Productos: {new ProductoDAL().Contar()}     Clientes: {new ClienteDAL().Contar()}     " +
+                                  $"Ventas de hoy: {hoy.cantidad} (RD$ {hoy.monto:N2})";
             }
             catch (Exception ex)
             {
@@ -54,6 +56,15 @@ namespace TecnoControl.Formularios
         private void AbrirClientes(object sender, EventArgs e)
         {
             using (FrmClientes f = new FrmClientes())
+            {
+                f.ShowDialog(this);
+            }
+            ActualizarResumen();
+        }
+
+        private void AbrirVentas(object sender, EventArgs e)
+        {
+            using (FrmVentas f = new FrmVentas())
             {
                 f.ShowDialog(this);
             }

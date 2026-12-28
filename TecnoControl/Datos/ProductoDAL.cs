@@ -108,6 +108,19 @@ namespace TecnoControl.Datos
             }
         }
 
+        // Productos con existencia, para el formulario de ventas
+        public DataTable ListarDisponibles()
+        {
+            using (SqlConnection cn = new SqlConnection(Conexion.Cadena))
+            {
+                SqlDataAdapter da = new SqlDataAdapter(
+                    "SELECT IdProducto, Nombre, Precio, Stock FROM Productos WHERE Stock > 0 ORDER BY Nombre", cn);
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                return dt;
+            }
+        }
+
         // Cuenta los productos (para el menú principal)
         public int Contar()
         {

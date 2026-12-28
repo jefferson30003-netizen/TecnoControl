@@ -1,3 +1,4 @@
+using Microsoft.Data.SqlClient;
 using TecnoControl.Datos;
 using TecnoControl.Entidades;
 
@@ -71,10 +72,19 @@ namespace TecnoControl.Formularios
                 "Eliminar", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (r == DialogResult.Yes)
             {
-                dal.Eliminar(int.Parse(txtCodigo.Text));
-                MessageBox.Show("Cliente eliminado correctamente.", "Eliminar",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                Refrescar();
+                try
+                {
+                    dal.Eliminar(int.Parse(txtCodigo.Text));
+                    MessageBox.Show("Cliente eliminado correctamente.", "Eliminar",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    Refrescar();
+                }
+                catch (SqlException ex) when (ex.Number == 547)
+                {
+                    // 547 = conflicto con una llave foránea: tiene ventas registradas
+                    MessageBox.Show("No se puede eliminar el cliente porque tiene ventas registradas.",
+                        "Eliminar", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
             }
         }
 

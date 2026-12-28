@@ -35,6 +35,9 @@ namespace TecnoControl.Formularios
             mnuClientes = new ToolStripMenuItem();
             btnConsulta = new Button();
             btnSalir = new Button();
+            btnVentas = new Button();
+            mnuVentas = new ToolStripMenuItem();
+            mnuRegistrarVenta = new ToolStripMenuItem();
             lblResumen = new Label();
             barraEstado = new StatusStrip();
             lblServidor = new ToolStripStatusLabel();
@@ -49,7 +52,7 @@ namespace TecnoControl.Formularios
             // menuPrincipal
             // 
             menuPrincipal.Font = new Font("Segoe UI", 10F);
-            menuPrincipal.Items.AddRange(new ToolStripItem[] { mnuArchivo, mnuMantenimiento, mnuConsultas, mnuAyuda });
+            menuPrincipal.Items.AddRange(new ToolStripItem[] { mnuArchivo, mnuMantenimiento, mnuVentas, mnuConsultas, mnuAyuda });
             menuPrincipal.Location = new Point(0, 0);
             menuPrincipal.Name = "menuPrincipal";
             menuPrincipal.Size = new Size(760, 27);
@@ -90,6 +93,18 @@ namespace TecnoControl.Formularios
             mnuClientes.Name = "mnuClientes";
             mnuClientes.Text = "Clientes";
             mnuClientes.Click += AbrirClientes;
+            // 
+            // mnuVentas
+            // 
+            mnuVentas.DropDownItems.AddRange(new ToolStripItem[] { mnuRegistrarVenta });
+            mnuVentas.Name = "mnuVentas";
+            mnuVentas.Text = "Ventas";
+            // 
+            // mnuRegistrarVenta
+            // 
+            mnuRegistrarVenta.Name = "mnuRegistrarVenta";
+            mnuRegistrarVenta.Text = "Registrar venta";
+            mnuRegistrarVenta.Click += AbrirVentas;
             // 
             // mnuConsultas
             // 
@@ -150,9 +165,9 @@ namespace TecnoControl.Formularios
             btnProductos.FlatStyle = FlatStyle.Flat;
             btnProductos.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
             btnProductos.ForeColor = Color.White;
-            btnProductos.Location = new Point(30, 160);
+            btnProductos.Location = new Point(30, 145);
             btnProductos.Name = "btnProductos";
-            btnProductos.Size = new Size(165, 120);
+            btnProductos.Size = new Size(225, 100);
             btnProductos.TabIndex = 2;
             btnProductos.Text = "Productos\r\n(Mantenimiento)";
             btnProductos.UseVisualStyleBackColor = false;
@@ -164,9 +179,9 @@ namespace TecnoControl.Formularios
             btnClientes.FlatStyle = FlatStyle.Flat;
             btnClientes.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
             btnClientes.ForeColor = Color.White;
-            btnClientes.Location = new Point(210, 160);
+            btnClientes.Location = new Point(267, 145);
             btnClientes.Name = "btnClientes";
-            btnClientes.Size = new Size(165, 120);
+            btnClientes.Size = new Size(225, 100);
             btnClientes.TabIndex = 5;
             btnClientes.Text = "Clientes";
             btnClientes.UseVisualStyleBackColor = false;
@@ -178,13 +193,27 @@ namespace TecnoControl.Formularios
             btnConsulta.FlatStyle = FlatStyle.Flat;
             btnConsulta.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
             btnConsulta.ForeColor = Color.White;
-            btnConsulta.Location = new Point(390, 160);
+            btnConsulta.Location = new Point(30, 257);
             btnConsulta.Name = "btnConsulta";
-            btnConsulta.Size = new Size(165, 120);
+            btnConsulta.Size = new Size(225, 100);
             btnConsulta.TabIndex = 3;
             btnConsulta.Text = "Consulta de\r\nproductos";
             btnConsulta.UseVisualStyleBackColor = false;
             btnConsulta.Click += AbrirConsulta;
+            // 
+            // btnVentas
+            // 
+            btnVentas.BackColor = Color.FromArgb(232, 145, 58);
+            btnVentas.FlatStyle = FlatStyle.Flat;
+            btnVentas.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            btnVentas.ForeColor = Color.White;
+            btnVentas.Location = new Point(504, 145);
+            btnVentas.Name = "btnVentas";
+            btnVentas.Size = new Size(225, 100);
+            btnVentas.TabIndex = 7;
+            btnVentas.Text = "Ventas";
+            btnVentas.UseVisualStyleBackColor = false;
+            btnVentas.Click += AbrirVentas;
             // 
             // btnSalir
             // 
@@ -192,9 +221,9 @@ namespace TecnoControl.Formularios
             btnSalir.FlatStyle = FlatStyle.Flat;
             btnSalir.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
             btnSalir.ForeColor = Color.White;
-            btnSalir.Location = new Point(570, 160);
+            btnSalir.Location = new Point(504, 257);
             btnSalir.Name = "btnSalir";
-            btnSalir.Size = new Size(160, 120);
+            btnSalir.Size = new Size(225, 100);
             btnSalir.TabIndex = 4;
             btnSalir.Text = "Salir";
             btnSalir.UseVisualStyleBackColor = false;
@@ -205,14 +234,14 @@ namespace TecnoControl.Formularios
             lblResumen.AutoSize = true;
             lblResumen.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             lblResumen.ForeColor = Color.FromArgb(31, 59, 87);
-            lblResumen.Location = new Point(30, 310);
+            lblResumen.Location = new Point(30, 375);
             lblResumen.Name = "lblResumen";
             lblResumen.Text = "Productos registrados: 0";
             // 
             // barraEstado
             // 
             barraEstado.Items.AddRange(new ToolStripItem[] { lblUsuario, lblServidor, lblEspacio, lblFecha });
-            barraEstado.Location = new Point(0, 348);
+            barraEstado.Location = new Point(0, 408);
             barraEstado.Name = "barraEstado";
             barraEstado.Size = new Size(760, 22);
             barraEstado.TabIndex = 6;
@@ -243,9 +272,10 @@ namespace TecnoControl.Formularios
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(245, 248, 252);
-            ClientSize = new Size(760, 370);
+            ClientSize = new Size(760, 430);
             Controls.Add(lblResumen);
             Controls.Add(btnSalir);
+            Controls.Add(btnVentas);
             Controls.Add(btnConsulta);
             Controls.Add(btnClientes);
             Controls.Add(btnProductos);
@@ -289,6 +319,9 @@ namespace TecnoControl.Formularios
         private Button btnClientes;
         private ToolStripMenuItem mnuClientes;
         private Button btnSalir;
+        private Button btnVentas;
+        private ToolStripMenuItem mnuVentas;
+        private ToolStripMenuItem mnuRegistrarVenta;
         private Label lblResumen;
         private StatusStrip barraEstado;
         private ToolStripStatusLabel lblServidor;
