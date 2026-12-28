@@ -19,6 +19,7 @@ namespace TecnoControl.Formularios
         {
             menuPrincipal = new MenuStrip();
             mnuArchivo = new ToolStripMenuItem();
+            mnuCerrarSesion = new ToolStripMenuItem();
             mnuSalir = new ToolStripMenuItem();
             mnuMantenimiento = new ToolStripMenuItem();
             mnuProductos = new ToolStripMenuItem();
@@ -39,6 +40,7 @@ namespace TecnoControl.Formularios
             lblServidor = new ToolStripStatusLabel();
             lblEspacio = new ToolStripStatusLabel();
             lblFecha = new ToolStripStatusLabel();
+            lblUsuario = new ToolStripStatusLabel();
             menuPrincipal.SuspendLayout();
             pnlEncabezado.SuspendLayout();
             barraEstado.SuspendLayout();
@@ -55,9 +57,15 @@ namespace TecnoControl.Formularios
             // 
             // mnuArchivo
             // 
-            mnuArchivo.DropDownItems.AddRange(new ToolStripItem[] { mnuSalir });
+            mnuArchivo.DropDownItems.AddRange(new ToolStripItem[] { mnuCerrarSesion, mnuSalir });
             mnuArchivo.Name = "mnuArchivo";
             mnuArchivo.Text = "Archivo";
+            // 
+            // mnuCerrarSesion
+            // 
+            mnuCerrarSesion.Name = "mnuCerrarSesion";
+            mnuCerrarSesion.Text = "Cerrar sesión";
+            mnuCerrarSesion.Click += CerrarSesion;
             // 
             // mnuSalir
             // 
@@ -125,7 +133,7 @@ namespace TecnoControl.Formularios
             lblTitulo.ForeColor = Color.White;
             lblTitulo.Location = new Point(25, 12);
             lblTitulo.Name = "lblTitulo";
-            lblTitulo.Text = "Sistema de Tienda";
+            lblTitulo.Text = "TecnoControl";
             // 
             // lblSubtitulo
             // 
@@ -134,7 +142,7 @@ namespace TecnoControl.Formularios
             lblSubtitulo.ForeColor = Color.FromArgb(189, 215, 238);
             lblSubtitulo.Location = new Point(29, 58);
             lblSubtitulo.Name = "lblSubtitulo";
-            lblSubtitulo.Text = "Control de productos, clientes e inventario";
+            lblSubtitulo.Text = "Sistema de gestión para tiendas de computadoras y accesorios";
             // 
             // btnProductos
             // 
@@ -203,11 +211,17 @@ namespace TecnoControl.Formularios
             // 
             // barraEstado
             // 
-            barraEstado.Items.AddRange(new ToolStripItem[] { lblServidor, lblEspacio, lblFecha });
+            barraEstado.Items.AddRange(new ToolStripItem[] { lblUsuario, lblServidor, lblEspacio, lblFecha });
             barraEstado.Location = new Point(0, 348);
             barraEstado.Name = "barraEstado";
             barraEstado.Size = new Size(760, 22);
             barraEstado.TabIndex = 6;
+            // 
+            // lblUsuario
+            // 
+            lblUsuario.Name = "lblUsuario";
+            lblUsuario.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblUsuario.Text = "Usuario:";
             // 
             // lblServidor
             // 
@@ -243,7 +257,7 @@ namespace TecnoControl.Formularios
             MaximizeBox = false;
             Name = "FrmPrincipal";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Sistema de Tienda - Menú principal";
+            Text = "TecnoControl - Menú principal";
             Load += FrmPrincipal_Load;
             menuPrincipal.ResumeLayout(false);
             menuPrincipal.PerformLayout();
@@ -259,6 +273,7 @@ namespace TecnoControl.Formularios
 
         private MenuStrip menuPrincipal;
         private ToolStripMenuItem mnuArchivo;
+        private ToolStripMenuItem mnuCerrarSesion;
         private ToolStripMenuItem mnuSalir;
         private ToolStripMenuItem mnuMantenimiento;
         private ToolStripMenuItem mnuProductos;
@@ -279,5 +294,6 @@ namespace TecnoControl.Formularios
         private ToolStripStatusLabel lblServidor;
         private ToolStripStatusLabel lblEspacio;
         private ToolStripStatusLabel lblFecha;
+        private ToolStripStatusLabel lblUsuario;
     }
 }

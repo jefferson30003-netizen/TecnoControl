@@ -5,6 +5,9 @@ namespace TecnoControl.Formularios
     // Menú principal del sistema
     public partial class FrmPrincipal : Form
     {
+        // Indica a Program.cs si debe volver a mostrar el inicio de sesión
+        public bool CerrarSesionSolicitado { get; private set; }
+
         public FrmPrincipal()
         {
             InitializeComponent();
@@ -12,23 +15,31 @@ namespace TecnoControl.Formularios
 
         private void FrmPrincipal_Load(object sender, EventArgs e)
         {
-            try
-            {
-                Conexion.Inicializar();
-                lblServidor.Text = $"Servidor: {Conexion.Servidor}   |   Base de datos: TiendaADO";
-                ActualizarResumen();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("No se pudo conectar a SQL Server.\n\n" + ex.Message, "Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            lblServidor.Text = $"Servidor: {Conexion.Servidor}   |   Base de datos: TiendaADO";
+            lblUsuario.Text = $"Usuario: {Sesion.Actual.NombreCompleto} ({Sesion.Actual.Rol})";
             lblFecha.Text = DateTime.Now.ToString("dd/MM/yyyy");
+            AplicarPermisos();
+            ActualizarResumen();
+        }
+
+        // El vendedor no puede modificar el catálogo de productos
+        private void AplicarPermisos()
+        {
+            bool admin = Sesion.Actual.EsAdministrador;
+            btnProductos.Enabled = admin;
+            mnuProductos.Enabled = admin;
         }
 
         private void ActualizarResumen()
         {
-            lblResumen.Text = $"Productos registrados: {new ProductoDAL().Contar()}      Clientes registrados: {new ClienteDAL().Contar()}";
+            try
+            {
+                lblResumen.Text = $"Productos registrados: {new ProductoDAL().Contar()}      Clientes registrados: {new ClienteDAL().Contar()}";
+            }
+            catch (Exception ex)
+            {
+                lblResumen.Text = "No se pudo leer el resumen: " + ex.Message;
+            }
         }
 
         private void AbrirProductos(object sender, EventArgs e)
@@ -59,8 +70,15 @@ namespace TecnoControl.Formularios
 
         private void AcercaDe(object sender, EventArgs e)
         {
-            MessageBox.Show("Sistema de Tienda\nProyecto final - Programación III\nDesarrollado en C# con ADO.NET y SQL Server.",
+            MessageBox.Show("TecnoControl\nSistema de gestión para tiendas de computadoras y accesorios\n" +
+                "Proyecto final - Programación III (UAPA)\nDesarrollado en C# con ADO.NET y SQL Server.",
                 "Acerca de", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void CerrarSesion(object sender, EventArgs e)
+        {
+            CerrarSesionSolicitado = true;
+            Close();
         }
 
         private void Salir(object sender, EventArgs e)

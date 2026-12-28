@@ -292,7 +292,7 @@ namespace TecnoControl.Formularios
             Controls.Add(pnlEncabezado);
             Name = "FrmClientes";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Sistema de Tienda - Clientes";
+            Text = "TecnoControl - Clientes";
             Load += FrmClientes_Load;
             pnlEncabezado.ResumeLayout(false);
             pnlEncabezado.PerformLayout();

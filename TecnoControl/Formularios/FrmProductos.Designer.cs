@@ -296,7 +296,7 @@ namespace TecnoControl.Formularios
             MinimumSize = new Size(936, 514);
             Name = "FrmProductos";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Sistema de Tienda - Productos";
+            Text = "TecnoControl - Productos";
             Load += FrmProductos_Load;
             pnlEncabezado.ResumeLayout(false);
             pnlEncabezado.PerformLayout();

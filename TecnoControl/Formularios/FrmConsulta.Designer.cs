@@ -148,7 +148,7 @@ namespace TecnoControl.Formularios
             Controls.Add(pnlEncabezado);
             Name = "FrmConsulta";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Sistema de Tienda - Consulta";
+            Text = "TecnoControl - Consulta";
             Load += FrmConsulta_Load;
             pnlEncabezado.ResumeLayout(false);
             pnlEncabezado.PerformLayout();
