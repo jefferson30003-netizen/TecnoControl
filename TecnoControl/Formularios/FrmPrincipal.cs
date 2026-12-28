@@ -22,12 +22,14 @@ namespace TecnoControl.Formularios
             ActualizarResumen();
         }
 
-        // El vendedor no puede modificar el catálogo de productos
+        // El vendedor no puede modificar el catálogo de productos ni ver los reportes
         private void AplicarPermisos()
         {
             bool admin = Sesion.Actual.EsAdministrador;
             btnProductos.Enabled = admin;
             mnuProductos.Enabled = admin;
+            btnReportes.Enabled = admin;
+            mnuReportes.Enabled = admin;
         }
 
         private void ActualizarResumen()
@@ -74,6 +76,14 @@ namespace TecnoControl.Formularios
         private void AbrirConsulta(object sender, EventArgs e)
         {
             using (FrmConsulta f = new FrmConsulta())
+            {
+                f.ShowDialog(this);
+            }
+        }
+
+        private void AbrirReportes(object sender, EventArgs e)
+        {
+            using (FrmReportes f = new FrmReportes())
             {
                 f.ShowDialog(this);
             }

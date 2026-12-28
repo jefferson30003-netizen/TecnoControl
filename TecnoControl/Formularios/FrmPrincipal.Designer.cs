@@ -36,6 +36,8 @@ namespace TecnoControl.Formularios
             btnConsulta = new Button();
             btnSalir = new Button();
             btnVentas = new Button();
+            btnReportes = new Button();
+            mnuReportes = new ToolStripMenuItem();
             mnuVentas = new ToolStripMenuItem();
             mnuRegistrarVenta = new ToolStripMenuItem();
             lblResumen = new Label();
@@ -108,7 +110,7 @@ namespace TecnoControl.Formularios
             // 
             // mnuConsultas
             // 
-            mnuConsultas.DropDownItems.AddRange(new ToolStripItem[] { mnuConsultaProductos });
+            mnuConsultas.DropDownItems.AddRange(new ToolStripItem[] { mnuConsultaProductos, mnuReportes });
             mnuConsultas.Name = "mnuConsultas";
             mnuConsultas.Text = "Consultas";
             // 
@@ -117,6 +119,12 @@ namespace TecnoControl.Formularios
             mnuConsultaProductos.Name = "mnuConsultaProductos";
             mnuConsultaProductos.Text = "Consulta de productos";
             mnuConsultaProductos.Click += AbrirConsulta;
+            // 
+            // mnuReportes
+            // 
+            mnuReportes.Name = "mnuReportes";
+            mnuReportes.Text = "Reportes";
+            mnuReportes.Click += AbrirReportes;
             // 
             // mnuAyuda
             // 
@@ -215,6 +223,20 @@ namespace TecnoControl.Formularios
             btnVentas.UseVisualStyleBackColor = false;
             btnVentas.Click += AbrirVentas;
             // 
+            // btnReportes
+            // 
+            btnReportes.BackColor = Color.FromArgb(0, 121, 107);
+            btnReportes.FlatStyle = FlatStyle.Flat;
+            btnReportes.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            btnReportes.ForeColor = Color.White;
+            btnReportes.Location = new Point(267, 257);
+            btnReportes.Name = "btnReportes";
+            btnReportes.Size = new Size(225, 100);
+            btnReportes.TabIndex = 8;
+            btnReportes.Text = "Reportes";
+            btnReportes.UseVisualStyleBackColor = false;
+            btnReportes.Click += AbrirReportes;
+            // 
             // btnSalir
             // 
             btnSalir.BackColor = Color.FromArgb(120, 120, 120);
@@ -276,6 +298,7 @@ namespace TecnoControl.Formularios
             Controls.Add(lblResumen);
             Controls.Add(btnSalir);
             Controls.Add(btnVentas);
+            Controls.Add(btnReportes);
             Controls.Add(btnConsulta);
             Controls.Add(btnClientes);
             Controls.Add(btnProductos);
@@ -320,6 +343,8 @@ namespace TecnoControl.Formularios
         private ToolStripMenuItem mnuClientes;
         private Button btnSalir;
         private Button btnVentas;
+        private Button btnReportes;
+        private ToolStripMenuItem mnuReportes;
         private ToolStripMenuItem mnuVentas;
         private ToolStripMenuItem mnuRegistrarVenta;
         private Label lblResumen;
